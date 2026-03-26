@@ -1,6 +1,7 @@
-export default function IconBtn({ children, badge = false }) {
+export default function IconBtn({ children, badge = false, onClick }) {
     return (
         <button
+            onClick={onClick}
             style={{
                 background: 'none',
                 border: 'none',
