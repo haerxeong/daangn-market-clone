@@ -1,6 +1,9 @@
-export default function ChatItem({ chat }) {
+export default function ChatItem({ chat, onClick }) {
+    const { name, loc, time, msg, img, avatar, unread } = chat
+
     return (
         <div
+            onClick={onClick}
             style={{
                 display: 'flex',
                 gap: '12px',
@@ -8,80 +11,43 @@ export default function ChatItem({ chat }) {
                 borderBottom: '1px solid #2a2a2a',
                 cursor: 'pointer',
                 alignItems: 'center',
+                transition: 'background 0.1s',
             }}
+            onMouseEnter={e => e.currentTarget.style.background = '#222'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
         >
+            {/* 상품 이미지 + 유저 아바타 */}
             <div style={{ position: 'relative', flexShrink: 0 }}>
                 <img
-                    src={chat.img}
-                    alt={chat.name}
-                    style={{
-                        width: '52px',
-                        height: '52px',
-                        borderRadius: '8px',
-                        objectFit: 'cover',
-                        backgroundColor: '#333',
-                    }}
+                    src={img}
+                    style={{ width: '52px', height: '52px', borderRadius: '8px', objectFit: 'cover', backgroundColor: '#333' }}
+                    onError={e => e.target.src = 'https://via.placeholder.com/52?text=...'}
                 />
-
-                {chat.avatar ? (
+                {avatar ? (
                     <img
-                        src={chat.avatar}
-                        alt="avatar"
-                        style={{
-                            position: 'absolute',
-                            bottom: '-4px',
-                            right: '-4px',
-                            width: '24px',
-                            height: '24px',
-                            borderRadius: '50%',
-                            border: '2px solid #1a1a1a',
-                            objectFit: 'cover',
-                        }}
+                        src={avatar}
+                        style={{ position: 'absolute', bottom: '-4px', right: '-4px', width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #1a1a1a', objectFit: 'cover' }}
                     />
                 ) : (
-                    <div
-                        style={{
-                            position: 'absolute',
-                            bottom: '-4px',
-                            right: '-4px',
-                            width: '24px',
-                            height: '24px',
-                            borderRadius: '50%',
-                            border: '2px solid #1a1a1a',
-                            backgroundColor: '#444',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}
-                    >
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#888">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" />
-                        </svg>
+                    <div style={{ position: 'absolute', bottom: '-4px', right: '-4px', width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #1a1a1a', backgroundColor: '#444', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#888"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" /></svg>
                     </div>
                 )}
             </div>
 
             <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                    <span style={{ color: '#e8e8e8', fontSize: '14px', fontWeight: '600' }}>{chat.name}</span>
-                    <span style={{ color: '#666', fontSize: '12px' }}>
-            {chat.loc} · {chat.time}
-          </span>
+                    <span style={{ color: '#e8e8e8', fontSize: '14px', fontWeight: '600' }}>{name}</span>
+                    <span style={{ color: '#666', fontSize: '12px' }}>{loc} · {time}</span>
                 </div>
-
-                <p
-                    style={{
-                        color: '#888',
-                        fontSize: '13px',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                    }}
-                >
-                    {chat.msg}
-                </p>
+                <p style={{ color: '#888', fontSize: '13px', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{msg}</p>
             </div>
+
+            {unread > 0 && (
+                <span style={{ backgroundColor: '#ff7043', color: 'white', borderRadius: '10px', fontSize: '11px', fontWeight: '700', padding: '2px 6px', flexShrink: 0 }}>
+                    {unread}
+                </span>
+            )}
         </div>
     )
 }
